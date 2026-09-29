@@ -1,0 +1,56 @@
+name: Dynamic Internet Gateway
+
+on:
+  workflow_dispatch: # Jalankan Dynamic Internet Proxy/Gateway
+  
+jobs:
+  run-relay:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Install System Dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y curl
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Install Python Dependencies
+      run: |
+        pip install -r requirements.txt
+    
+      # 1. Mengunduh dan memasang biner Tailscale resmi secara manual
+    - name: Download and Install Tailscale
+      run: |
+        curl -fsSL https://tailscale.com/install.sh | sh
+
+    - name: Start Relay Server with 20 Minutes Timeout
+      run: |
+
+        echo "🏁 Menghubungkan ke Tailnet..."
+        sudo tailscaled & # Menyalakan background daemon Tailscale
+        sleep 3
+
+        # Eksekusi perintah tailscale up mentah sesuai keinginan Anda
+        sudo tailscale up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --accept-dns=false
+        
+        # Membuka gerbang akses SSH di mesin
+        sudo tailscale set --ssh 
+        
+        echo "=== 👤 CEK USER AKTIF ==="
+        whoami
+        
+        echo "=== 🌐 CEK IP TAILSCALE SERVER ==="
+        tailscale ip -4
+        curl ipinfo.io
+        
+        echo "Server GitHub Actions gratis sukses aktif!"
+        # Menjaga server tetap hidup selama 20 menit
+        # sleep 20*60
+        sleep 1200 
