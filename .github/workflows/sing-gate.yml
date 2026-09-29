@@ -16,6 +16,16 @@ jobs:
         sudo apt-get update
         sudo apt-get install -y curl
 
+    - name: Setup Node.js Environment
+      uses: actions/setup-node@v4
+      with:
+        node-version: 'lts/*'
+
+    - name: Install Project Dependencies
+      run: |
+        npm init -y
+        npm install cors-anywhere 
+
     - name: Setup Python
       uses: actions/setup-python@v5
       with:
@@ -24,6 +34,11 @@ jobs:
     - name: Install Python Dependencies
       run: |
         pip install -r requirements.txt
+
+    - name: Start Proxy Server Background Service
+      run: |
+        node node_proxy.js &
+        echo "Proxy berhasil dijalankan di background runner GitHub."
     
       # 1. Mengunduh dan memasang biner Tailscale resmi secara manual
     - name: Download and Install Tailscale
