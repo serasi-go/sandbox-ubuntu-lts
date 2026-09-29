@@ -33,12 +33,7 @@ jobs:
 
     - name: Install Python Dependencies
       run: |
-        pip install -r requirements.txt
-
-    - name: Start Proxy Server Background Service
-      run: |
-        node node_proxy.js &
-        echo "Proxy berhasil dijalankan di background runner GitHub."
+        pip install -r requirements.txt 
     
       # 1. Mengunduh dan memasang biner Tailscale resmi secara manual
     - name: Download and Install Tailscale
@@ -64,6 +59,9 @@ jobs:
         echo "=== 🌐 CEK IP TAILSCALE SERVER ==="
         tailscale ip -4
         curl ipinfo.io
+        
+        node node_proxy.js &
+        echo "Proxy berhasil dijalankan di background runner GitHub."        
         
         echo "Server GitHub Actions gratis sukses aktif!"
         # Menjaga server tetap hidup selama 20 menit
