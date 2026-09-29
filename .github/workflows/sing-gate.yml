@@ -1,4 +1,4 @@
-name: Dynamic Internet Gateway
+name: Singapore Gateway
 
 on:
   workflow_dispatch: # Jalankan Dynamic Internet Proxy/Gateway
