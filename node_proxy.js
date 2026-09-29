@@ -19,7 +19,7 @@ cors_proxy.createServer({
 
 npm init -y
 npm install cors-anywhere
-node server.js
+node node_proxy.js
 
 
 */
