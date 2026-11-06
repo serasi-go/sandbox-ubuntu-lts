@@ -29,11 +29,6 @@ jobs:
           # (Optional) Restart the Remote Desktop service to ensure changes take effect
           Restart-Service -Name TermService -Force	  
 
-      - name: Set Password untuk runneradmin
-        run: |
-            net user runneradmin PasswordKeren123! /add
-            net localgroup administrators runneradmin /add        
-
       - name: Force Enable Windows Audio (No Restart Needed)
         run: |          
             # Nyalakan paksa Windows Audio Service yang biasanya mati di GitHub Runner
