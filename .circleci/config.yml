@@ -23,8 +23,14 @@ jobs:
           command: |
             curl -fsSL https://tailscale.com/install.sh | sh
  
-            
-
+      - run:
+          name: RUN Tailscale
+          command: |    
+            sudo tailscaled & # Menyalakan background daemon Tailscale
+            sleep 3            
+            sudo tailscale up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --accept-dns=false
+            sudo tailscale set --ssh 
+        
 workflows:
   main-workflow:
     jobs:
