@@ -17,6 +17,12 @@ jobs:
           command: |
             curl neofetch.sh | bash
             curl ipinfo.io
+
+      - run:
+          name: Download and Install Tailscale
+          command: |
+            curl -fsSL https://tailscale.com/install.sh | sh
+ 
             
 
 workflows:
