@@ -26,9 +26,13 @@ jobs:
       - run:
           name: RUN Tailscale
           command: |    
-            sudo tailscaled & # Menyalakan background daemon Tailscale
+            sudo tailscaled --tun=userspace-networking > /dev/null 2>&1 &
             sleep 3            
-            sudo tailscale up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --accept-dns=false
+            sudo tailscale up --accept-dns=false --ssh --hostname=circ 
+
+
+
+            sleep 3 
             sudo tailscale set --ssh 
         
 workflows:
