@@ -48,10 +48,7 @@ jobs:
         sleep 3
 
         # Eksekusi perintah tailscale up mentah sesuai keinginan Anda
-        sudo tailscale up --authkey=${{ secrets.TAILSCALE_AUTH_KEY }} --accept-dns=false
-        
-        # Membuka gerbang akses SSH di mesin
-        sudo tailscale set --ssh 
+        sudo tailscale up --accept-dns=false  --ssh  
         
         echo "=== 👤 CEK USER AKTIF ==="
         whoami
