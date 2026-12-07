@@ -25,16 +25,7 @@ jobs:
       run: |
         npm init -y
         npm install cors-anywhere 
-
-    - name: Setup Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.10'
-
-    - name: Install Python Dependencies
-      run: |
-        pip install -r requirements.txt 
-    
+ 
       # 1. Mengunduh dan memasang biner Tailscale resmi secara manual
     - name: Download and Install Tailscale
       run: |
