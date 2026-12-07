@@ -46,7 +46,7 @@ jobs:
         echo "🏁 Menghubungkan ke Tailnet..."
         sudo tailscaled --tun=userspace-networking > /dev/null 2>&1 &
         sleep 3
-        sudo tailscale up --accept-dns=false  --ssh  
+        sudo tailscale up --accept-dns=false --ssh --hostname=gate
         sleep 3
         
         echo "=== 👤 CEK USER AKTIF ==="
