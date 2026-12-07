@@ -44,21 +44,19 @@ jobs:
       run: |
 
         echo "🏁 Menghubungkan ke Tailnet..."
-        sudo tailscaled & # Menyalakan background daemon Tailscale
+        sudo tailscaled --tun=userspace-networking > /dev/null 2>&1 &
         sleep 3
-
-        # Eksekusi perintah tailscale up mentah sesuai keinginan Anda
         sudo tailscale up --accept-dns=false  --ssh  
+        sleep 3
         
         echo "=== 👤 CEK USER AKTIF ==="
-        whoami
-        
         echo "=== 🌐 CEK IP TAILSCALE SERVER ==="
+        whoami            
         tailscale ip -4
         curl ipinfo.io
         
-        node node_proxy.js &
-        echo "Proxy berhasil dijalankan di background runner GitHub."        
+        # node node_proxy.js &
+        # echo "Proxy berhasil dijalankan di background runner GitHub."        
         
         echo "Server GitHub Actions gratis sukses aktif!"
         # Menjaga server tetap hidup selama 20 menit
