@@ -1,4 +1,4 @@
-name: Singapore Gateway
+name: ubuntu-gateway
 
 on:
   workflow_dispatch: # Jalankan Dynamic Internet Proxy/Gateway
