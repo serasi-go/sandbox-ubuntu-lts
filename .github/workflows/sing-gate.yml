@@ -55,9 +55,10 @@ jobs:
         tailscale ip -4
         curl ipinfo.io
 
-         sleep 3
+        sleep 3
  
         echo "Server GitHub Actions gratis sukses aktif!"
         # Menjaga server tetap hidup selama 20 menit
         # sleep 20*60
-        sleep 1200 
+        # sleep 1200
+        sleep 180
