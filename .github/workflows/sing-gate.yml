@@ -52,4 +52,4 @@ jobs:
         # Menjaga server tetap hidup selama 20 menit
         # sleep 20*60
         # sleep 1200
-        sleep 180
+        sleep 360
